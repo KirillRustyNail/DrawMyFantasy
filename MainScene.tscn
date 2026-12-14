@@ -1,0 +1,319 @@
+[gd_scene format=3 uid="uid://cf2ouk7l8jisa"]
+
+[ext_resource type="Script" uid="uid://dxdcb5ssr6fqw" path="res://scripts/CameraControl.gd" id="1_camera"]
+[ext_resource type="Script" uid="uid://tg3bp14qnqnw" path="res://scripts/GridBackground.gd" id="2_grid"]
+[ext_resource type="Script" uid="uid://eisp73rxhahy" path="res://scripts/DrawingCanvas.gd" id="3_canvas"]
+[ext_resource type="Script" uid="uid://cb8a3iv4oinrc" path="res://scripts/BrushUI.gd" id="4_brushui"]
+[ext_resource type="Script" uid="uid://dn0pv0ka4t64s" path="res://scripts/TokenUI.gd" id="5_tokenui"]
+[ext_resource type="Script" uid="uid://dglkm6icyrgue" path="res://scripts/SettingsUI.gd" id="6_settingsui"]
+[ext_resource type="Script" uid="uid://brvv56s81jg54" path="res://scripts/TextureUI.gd" id="7_textureui"]
+[ext_resource type="Script" uid="uid://dw6biorhk2syl" path="res://scripts/DrawBackground.gd" id="8_drawbg"]
+[ext_resource type="Script" uid="uid://qpbf84pm1sv6" path="res://scripts/ObjectUI.gd" id="9_objectui"]
+[ext_resource type="Script" uid="uid://bw3eah7k2m4n6" path="res://scripts/WallsUI.gd" id="10_wallsui"]
+
+[node name="MainScene" type="Node2D" unique_id=1052354358]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2128717936]
+script = ExtResource("1_camera")
+
+[node name="DrawBackground" type="Node2D" parent="." unique_id=1452111201]
+script = ExtResource("8_drawbg")
+
+[node name="GridBackground" type="Node2D" parent="." unique_id=982486172]
+script = ExtResource("2_grid")
+bg_color = Color(1, 1, 1, 1)
+grid_color = Color(0, 0, 0, 0.4)
+
+[node name="DrawingCanvas" type="Node2D" parent="." unique_id=2019003377]
+script = ExtResource("3_canvas")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=838324978]
+
+[node name="BrushUIController" type="Node" parent="UI" unique_id=59129854 node_paths=PackedStringArray("canvas", "camera", "brush_btn", "eraser_btn", "color_picker", "brush_win", "eraser_win", "add_token_btn", "reset_camera_btn", "brush_size_slider", "eraser_size_slider")]
+script = ExtResource("4_brushui")
+canvas = NodePath("../../DrawingCanvas")
+camera = NodePath("../../Camera2D")
+brush_btn = NodePath("../Toolbar/BrushButton")
+eraser_btn = NodePath("../Toolbar/EraserButton")
+color_picker = NodePath("../Toolbar/ColorPickerButton")
+brush_win = NodePath("../BrushSettingsWindow")
+eraser_win = NodePath("../EraserSettingsWindow")
+add_token_btn = NodePath("../Toolbar/AddTokenButton")
+reset_camera_btn = NodePath("../Toolbar/ResetCameraButton")
+brush_size_slider = NodePath("../BrushSettingsWindow/VBox/BrushSizeSlider")
+eraser_size_slider = NodePath("../EraserSettingsWindow/VBox/EraserSizeSlider")
+
+[node name="UndoButton" type="Button" parent="UI" unique_id=469602901]
+offset_left = -1.0
+offset_top = 180.0
+offset_right = 70.0
+offset_bottom = 220.0
+text = "Отмена"
+
+[node name="RedoButton" type="Button" parent="UI" unique_id=478951924]
+offset_top = 220.0
+offset_right = 68.0
+offset_bottom = 260.0
+text = "Повтор"
+
+[node name="Toolbar" type="HBoxContainer" parent="UI" unique_id=1286424354]
+offset_right = 700.0
+offset_bottom = 40.0
+
+[node name="BrushButton" type="Button" parent="UI/Toolbar" unique_id=1605429980]
+layout_mode = 2
+text = "Кисть"
+
+[node name="EraserButton" type="Button" parent="UI/Toolbar" unique_id=782657228]
+layout_mode = 2
+text = "Ластик"
+
+[node name="TextureButton" type="Button" parent="UI/Toolbar" unique_id=616302001]
+layout_mode = 2
+text = "Фон"
+
+[node name="WallButton" type="Button" parent="UI/Toolbar" unique_id=1415470953]
+layout_mode = 2
+text = "Стены"
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="UI/Toolbar" unique_id=703587949]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+
+[node name="ResetCameraButton" type="Button" parent="UI/Toolbar" unique_id=1256857372]
+layout_mode = 2
+text = "ЦЕНТР"
+
+[node name="AddTokenButton" type="Button" parent="UI/Toolbar" unique_id=1002437533]
+layout_mode = 2
+text = "Токены"
+
+[node name="ObjectsButton" type="Button" parent="UI/Toolbar" unique_id=902314001]
+layout_mode = 2
+text = "Объекты"
+
+[node name="SettingsButton" type="Button" parent="UI/Toolbar" unique_id=139838217]
+layout_mode = 2
+text = "Настройки"
+
+[node name="TokenLibraryWindow" type="Panel" parent="UI" unique_id=1177858038 node_paths=PackedStringArray("canvas", "grid_container", "toggle_button")]
+offset_left = 237.0
+offset_top = 42.0
+offset_right = 537.0
+offset_bottom = 342.0
+script = ExtResource("5_tokenui")
+canvas = NodePath("../../DrawingCanvas")
+grid_container = NodePath("ScrollContainer/TokenGridContainer")
+toggle_button = NodePath("../Toolbar/AddTokenButton")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/TokenLibraryWindow" unique_id=101571682]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TokenGridContainer" type="GridContainer" parent="UI/TokenLibraryWindow/ScrollContainer" unique_id=1569468644]
+layout_mode = 2
+columns = 4
+
+[node name="ObjectLibraryWindow" type="Panel" parent="UI" unique_id=902314002 node_paths=PackedStringArray("canvas", "grid_container", "toggle_button")]
+offset_left = 846.0
+offset_top = 4.0
+offset_right = 1146.0
+offset_bottom = 304.0
+script = ExtResource("9_objectui")
+canvas = NodePath("../../DrawingCanvas")
+grid_container = NodePath("ScrollContainer/ObjectGridContainer")
+toggle_button = NodePath("../Toolbar/ObjectsButton")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/ObjectLibraryWindow" unique_id=902314003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ObjectGridContainer" type="GridContainer" parent="UI/ObjectLibraryWindow/ScrollContainer" unique_id=902314004]
+layout_mode = 2
+columns = 4
+
+[node name="TextureLibraryWindow" type="Panel" parent="UI" unique_id=1444555666 node_paths=PackedStringArray("canvas", "grid_container", "toggle_button")]
+offset_left = 758.0
+offset_top = 3.0
+offset_right = 1150.0
+offset_bottom = 467.0
+script = ExtResource("7_textureui")
+canvas = NodePath("../../DrawingCanvas")
+grid_container = NodePath("ScrollContainer/TextureGridContainer")
+toggle_button = NodePath("../Toolbar/TextureButton")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/TextureLibraryWindow" unique_id=1444555667]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureGridContainer" type="GridContainer" parent="UI/TextureLibraryWindow/ScrollContainer" unique_id=1444555668]
+layout_mode = 2
+columns = 6
+
+[node name="WallsLibraryWindow" type="Panel" parent="UI" unique_id=109889162 node_paths=PackedStringArray("canvas", "grid_container", "toggle_button")]
+offset_left = 180.0
+offset_top = 42.0
+offset_right = 480.0
+offset_bottom = 442.0
+script = ExtResource("10_wallsui")
+canvas = NodePath("../../DrawingCanvas")
+grid_container = NodePath("ScrollContainer/WallsGridContainer")
+toggle_button = NodePath("../Toolbar/WallButton")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/WallsLibraryWindow" unique_id=1097701184]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WallsGridContainer" type="GridContainer" parent="UI/WallsLibraryWindow/ScrollContainer" unique_id=1770007429]
+layout_mode = 2
+columns = 4
+
+[node name="SettingsWindow" type="Panel" parent="UI" unique_id=1038914068 node_paths=PackedStringArray("settings_button", "undo_button", "redo_button", "drawing_canvas")]
+clip_contents = true
+offset_left = 456.0
+offset_top = 42.0
+offset_right = 756.0
+offset_bottom = 560.0
+script = ExtResource("6_settingsui")
+grid_background_path = NodePath("../../GridBackground")
+settings_button = NodePath("../Toolbar/SettingsButton")
+undo_button = NodePath("../UndoButton")
+redo_button = NodePath("../RedoButton")
+drawing_canvas = NodePath("../../DrawingCanvas")
+
+[node name="Scroll" type="ScrollContainer" parent="UI/SettingsWindow" unique_id=1537832203]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBox" type="VBoxContainer" parent="UI/SettingsWindow/Scroll" unique_id=1537832202]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BgColorPicker" type="ColorPickerButton" parent="UI/SettingsWindow/Scroll/VBox" unique_id=1830857066]
+layout_mode = 2
+text = "Цвет фона"
+
+[node name="GridColorPicker" type="ColorPickerButton" parent="UI/SettingsWindow/Scroll/VBox" unique_id=1855061933]
+layout_mode = 2
+text = "Цвет сетки"
+
+[node name="GridThicknessSlider" type="HSlider" parent="UI/SettingsWindow/Scroll/VBox" unique_id=525790306]
+layout_mode = 2
+min_value = 1.0
+max_value = 10.0
+value = 1.0
+
+[node name="IpLineEdit" type="LineEdit" parent="UI/SettingsWindow/Scroll/VBox" unique_id=502327884]
+layout_mode = 2
+placeholder_text = "IP сервера..."
+
+[node name="ServerButton" type="Button" parent="UI/SettingsWindow/Scroll/VBox" unique_id=846958256]
+layout_mode = 2
+text = "Создать Сервер"
+
+[node name="ClientButton" type="Button" parent="UI/SettingsWindow/Scroll/VBox" unique_id=986860475]
+layout_mode = 2
+text = "Подключиться"
+
+[node name="StatusLabel" type="Label" parent="UI/SettingsWindow/Scroll/VBox" unique_id=600649959]
+layout_mode = 2
+text = "Статус: Готов"
+
+[node name="SaveNameEdit" type="LineEdit" parent="UI/SettingsWindow/Scroll/VBox" unique_id=530657601]
+layout_mode = 2
+placeholder_text = "Имя сцены..."
+
+[node name="SaveSceneButton" type="Button" parent="UI/SettingsWindow/Scroll/VBox" unique_id=230657602]
+layout_mode = 2
+text = "Сохранить сцену"
+
+[node name="LoadSceneButton" type="Button" parent="UI/SettingsWindow/Scroll/VBox" unique_id=930657603]
+layout_mode = 2
+text = "Загрузить сцену"
+
+[node name="SavesLabel" type="Label" parent="UI/SettingsWindow/Scroll/VBox" unique_id=730657604]
+layout_mode = 2
+text = "Сохранённые сцены:"
+
+[node name="SavesList" type="VBoxContainer" parent="UI/SettingsWindow/Scroll/VBox" unique_id=430657605]
+layout_mode = 2
+
+[node name="BrushSettingsWindow" type="Panel" parent="UI" unique_id=37223408]
+visible = false
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 210.0
+offset_bottom = 152.0
+script = ExtResource("4_brushui")
+
+[node name="VBox" type="VBoxContainer" parent="UI/BrushSettingsWindow" unique_id=177536607]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/BrushSettingsWindow/VBox" unique_id=820830933]
+layout_mode = 2
+text = "Размер кисти:"
+
+[node name="BrushSizeSlider" type="HSlider" parent="UI/BrushSettingsWindow/VBox" unique_id=865213965]
+layout_mode = 2
+min_value = 1.0
+max_value = 50.0
+value = 6.0
+
+[node name="EraserSettingsWindow" type="Panel" parent="UI" unique_id=2058304850]
+visible = false
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 210.0
+offset_bottom = 120.0
+
+[node name="VBox" type="VBoxContainer" parent="UI/EraserSettingsWindow" unique_id=1821181263]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/EraserSettingsWindow/VBox" unique_id=297264906]
+layout_mode = 2
+text = "Размер ластика:"
+
+[node name="EraserSizeSlider" type="HSlider" parent="UI/EraserSettingsWindow/VBox" unique_id=787389307]
+layout_mode = 2
+min_value = 5.0
+max_value = 300.0
+value = 24.0

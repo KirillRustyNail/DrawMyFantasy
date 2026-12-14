@@ -1,25 +1,90 @@
-# Godot 4.2+ specific ignores
-~*.dll
+# ============================================================
+# drawMyFantasy_try2 — .gitignore (Godot 4.8)
+# ------------------------------------------------------------
+# Сознательно ВЕРСИОНИРУЮТСЯ (не игнорируются):
+#   * *.import и *.uid рядом с ассетами/скриптами — метаданные
+#     импорта и UID, без них чистая копия проекта пересоберёт
+#     импорты не так, как у автора;
+#   * сами библиотеки tokens/, textures/, objects/, walls/,
+#     icons/ — это встроенный контент res://, который попадает
+#     в экспорт. Папки рядом с exe / в DCIM приложение создаёт
+#     само, а в редакторе это те же папки проекта.
+# ============================================================
 
-# Godot 4+ specific ignores
+# --- Godot: кэш редактора, импорта и экспортов ---
+# Один большой каталог: импортированные текстуры, экран загрузки
+# редактора, uid_cache, shader_cache, exported и т.д.
 .godot/
-.nomedia
 
-# Godot-specific ignores
+# Легаси Godot 3 (в Godot 4 не используется, но безвредно)
 .import/
+
+# --- Godot: экспорт и сборки ---
 export.cfg
 export_credentials.cfg
-*.tmp
-
-# Imported translations (automatically generated from CSV files)
 *.translation
+/build/
+/export/
+*.exe
+*.pck
+*.apk
+*.aab
+*.ipa
+*.dmg
+*.pkg
+*.deb
+*.rpm
+*.zip
+*.tar.gz
+*.7z
 
-# Mono-specific ignores
+# --- Godot Mono / .NET (проект не-Mono, но на всякий случай) ---
 .mono/
 data_*/
 mono_crash.*.json
 
-# Export outputs
-*.exe
-# Uncomment if your project does not version PCK files as runtime dependencies.
-# *.pck
+# --- Android / Gradle (если когда-нибудь включат gradle_build) ---
+.gradle/
+local.properties
+captures/
+
+# --- Временные и служебные файлы ---
+*.tmp
+*.log
+*~
+*.swp
+*.swo
+*.bak
+
+# --- Операционная система ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- IDE ---
+.vs/
+.vscode/
+.idea/
+*.code-workspace
+*.user
+
+# ============================================================
+# НЕОБЯЗАТЕЛЬНО: только код, без контентных библиотек.
+# Раскомментируйте блок ниже, если репозиторий нужен лишь для
+# скриптов: objects/ — ~205 МБ и тысячи файлов, tokens/ и
+# textures/ тоже разрастаются принятыми по сети картинками.
+# Учтите: на чистом клоне библиотеки будут пустыми (приложение
+# создаст папки само при запуске на Windows/Android, но PNG
+# придётся подкладывать вручную).
+# ------------------------------------------------------------
+# /objects/*
+# !/objects/.gitkeep
+# /tokens/*
+# !/tokens/.gitkeep
+# /textures/*
+# !/textures/.gitkeep
+# /walls/*
+# !/walls/.gitkeep
+# ============================================================
